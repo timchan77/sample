@@ -1,0 +1,163 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:filterbar="sap.ui.comp.filterbar">
+	<ScrollContainer height="670px" width="100%" vertical="true" focusable="true">
+		<VBox class="sapUiTinyMarginBeginEnd">
+			<Table id="idSpareTable" class="tblHeaderStyle" selectionChange="onTaskSelectionChange" items="{ path : 'createJobModel>/Spares'}"
+				growingScrollToLoad="true" sticky="ColumnHeaders,HeaderToolbar">
+				<headerToolbar>
+					<OverflowToolbar>
+						<content>
+							<Title text="Spares"></Title>
+							<ToolbarSpacer/>
+							<!--visible="{= ${createJobModel>/QMART} === 'ZP'}"-->
+							<Button visible="{AuthModel>/Approval/ZNE_SSEC_PERSON}" text="Upload Spares by SSN" press="onAddSpareBySSN($event,'NSN')" type="Emphasized"></Button>
+							<Button text="Add Spares" press="onAddSpare" type="Emphasized"
+								enabled="{parts:[{path:'JobModel>/isWorkShopUser'},{path:'createJobModel>/SHCAP'},{path:'createJobModel>/AUSWK'}], formatter:'.formatter.checkAddSpareButton'}"></Button>
+							<Button text="{viewModel>/textTableCol}" press="onShowTableColPress" width="5rem"></Button>
+						</content>
+					</OverflowToolbar>
+				</headerToolbar>
+				<columns >
+					<Column width="8rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true">
+						<Label text="{i18n>colMaterialInfo}" design="Bold" wrapping="true"/>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="6rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="{i18n>colQty}" design="Bold" wrapping="true"/>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="4rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="{i18n>colUOM}" design="Bold" wrapping="true"/>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="8rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<HBox>
+							<Label text="{i18n>colImmCon}" design="Bold" wrapping="true"/>
+							<core:Icon src="sap-icon://hint" class="iconColor" press="onImmConsumInfoPreseed"/>
+						</HBox>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="6rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="{i18n>colMaterialGrp}" design="Bold" wrapping="true"/>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="5rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="{i18n>colItemType}" design="Bold" wrapping="true"/>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="5rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<HBox>
+							<Label text="{i18n>colSPCC}" design="Bold" wrapping="true" class="sapUiTinyMarginTop sapUiTinyMargin"/>
+							<core:Icon src="sap-icon://hint" class="iconColor " press="onSpccInfoPreseed"/>
+						</HBox>
+					</Column>
+					<Column visible="{viewModel>/showTableCol}" width="8rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="{i18n>colMPN}" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>
+					</Column>
+					<Column visible="{viewModel>/showTableCol}" width="5rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="{i18n>colStock}" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>
+					</Column>
+					<Column visible="{viewModel>/hideTableCol}" width="6rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle">
+						<Label text="{i18n>colLocStoreItem}" design="Bold" required="true" wrapping="true"/>
+					</Column>
+					<!--visible="{parts:[{path:'createJobModel>/REQTYPE'},{path:'viewModel>/showTableCol'}], formatter:'.formatter.setSilentVisible'}"-->
+					<Column width="5rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle"
+						visible="{parts:[{path:'createJobModel>/REQTYPE'},{path:'viewModel>/showTableCol'}], formatter:'.formatter.setSilentVisible'}">
+						<VBox>
+							<Label text="Silent" design="Bold" wrapping="true"/>
+							<Label text="Hour" design="Bold" wrapping="true"/>
+						</VBox>
+					</Column>
+					<Column visible="{viewModel>/showTableCol}" width="5rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle">
+						<VBox>
+							<Label text="Source" design="Bold" wrapping="true" class=""/>
+							<Label text="of Spares" design="Bold" wrapping="true" class=""/>
+						</VBox>
+					</Column>
+					<Column visible="{parts:[{path:'viewModel>/TileType'},{path:'viewModel>/showTableCol'}], formatter:'.formatter.setCanniVisible'}"
+						width="5rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle">
+						<VBox>
+							<Label text="CanniForm" design="Bold" wrapping="true" class=""/>
+							<!--<Label text="of Spares" design="Bold" wrapping="true" class=""/>-->
+						</VBox>
+					</Column>
+					<!--SSEC fields-->
+					<Column visible="{viewModel>/showTableCol}" width="4rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle">
+						<HBox>
+							<Label text="Recipient" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>
+							<core:Icon src="sap-icon://hint" class="iconColor" press="onRecepientUnloadingfoPreseed($event,'Recipt')"/>
+						</HBox>
+					</Column>
+					<Column visible="{viewModel>/showTableCol}" width="5rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle">
+						<HBox>
+							<VBox>
+								<Label text="Unloading" design="Bold" wrapping="true" class=""/>
+								<Label text="Point" design="Bold" wrapping="true" class=""/>
+							</VBox>
+							<core:Icon src="sap-icon://hint" class="iconColor" press="onRecepientUnloadingfoPreseed($event,'Unload')"/>
+						</HBox>
+					</Column>
+					<Column visible="{viewModel>/showTableCol}" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle" width="6rem">
+						<HBox>
+							<Label text="Need By date" design="Bold" wrapping="true" class="fontWhite"/>
+							<core:Icon src="sap-icon://sort" class="sortBtnColor sapUiTinyMarginBegin" press="onSort($event,'NEEDBYDTE')"/>
+						</HBox>
+					</Column>
+					<Column visible="{viewModel>/showTableCol}" width="4rem" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+						<Label text="" design="Bold" wrapping="true"/>
+					</Column>
+				</columns>
+				<items >
+					<ColumnListItem unread="true">
+						<cells >
+							<VBox>
+								<ObjectAttribute title="" text="{createJobModel>MATNR}" class="textBorder" active="true" press="onMaterialNSNPress"/>
+								<ObjectAttribute title="" text="{createJobModel>MAKTX}" active="false"/>
+								<ObjectAttribute visible="{= ${createJobModel>STCTY} === 'SL' ? true :false}" title="BN"
+									text="{path:'createJobModel>CHARG', formatter:'.formatter.nullCheckDash'}" active="false"/>
+								<ObjectAttribute visible="{= ${createJobModel>STCTY} === 'SL' ? true :false}" title="SN"
+									text="{path:'createJobModel>SERNR', formatter:'.formatter.nullCheckDash'}" active="false"/>
+							</VBox>
+							<StepInput
+								value="{parts:[{path:'createJobModel>STCTY'},{path:'createJobModel>SERNR'},{path:'createJobModel>BDMNG'}], formatter:'.formatter.setSALValue'}"
+								editable="{parts:[{path:'createJobModel>STCTY'},{path:'createJobModel>SERNR'},{path:'viewModel>/TileType'}], formatter:'.formatter.setSALEditable'}"
+								width="auto" textAlign="Center" min="1"
+								max="{parts:[{path:'createJobModel>STCTY'},{path:'createJobModel>SERNR'},{path:'createJobModel>MAX_QTY'}], formatter:'.formatter.setSALMaxValue'}"
+								change="onQTYChange"/>
+							<Text text="{createJobModel>MEINS}"/>
+							<Text text="No"/>
+							<ObjectIdentifier text="{createJobModel>MATKL}" title="{createJobModel>WGBEZ}"/>
+							<Text text="{createJobModel>ZZACCOUNTABILITY}"/>
+							<Text text="{createJobModel>ADSPC_SPC}"/>
+							<Text text="{createJobModel>MFRPN}"/>
+							<Text text="{createJobModel>StkAvl}"/>
+							<!--<CheckBox id="id1" selected="{= ${createJobModel>LABST} === 0 ? false:true }" editable="false"/>-->
+							<VBox>
+								<ComboBox width="100%" items="{JobModel>/aLocation}" selectedKey="{createJobModel>LOCAT}" required="true" fieldGroupIds="fgCmbBox"
+									valueStateText="Please select the Location" enabled="{= ${createJobModel>STCTY} === 'SL' ? false : true }"
+									visible="{parts:[{path:'createJobModel>PRCAT'}], formatter:'.formatter.LocatDropdownVisible'}">
+									<core:Item key="{JobModel>LOCTN_KEY}" text="{JobModel>LOCTN}"/>
+								</ComboBox>
+								<Input width="11rem" value="{createJobModel>LOCNM}" editable="false" visible="{= ${createJobModel>PRCAT} ==='3'}"/>
+							</VBox>
+							<Checkbox selected="{createJobModel>silentChk}" visible="{= ${createJobModel>STCTY} === 'SL' ? false : true }" select="onSilentHourChkCheck"/>
+							<Input value="{parts:[{path:'createJobModel>STCTY'},{path:'viewModel>/TileType'}], formatter:'.formatter.setSourceOfSpare'}"
+								visible="{parts:[{path:'createJobModel>STCTY'},{path:'viewModel>/TileType'}], formatter:'.formatter.setVisibleSourceOfSpare'}"
+								editable="false"/>
+							<ObjectAttribute title="" text="{createJobModel>MSPTEXT}" class="textBorder" active="true" press="onPressCanniForm"/>
+							<VBox>
+								<!--<Text visible="{= ${createJobModel>BYSSN}=== true ? true : false}" text="{createJobModel>CUST7}"/>-->
+								<!--<Input visible="{= ${createJobModel>BYSSN} === false ? true : false}" value="{createJobModel>CUST7}"/>-->
+								<Input value="{createJobModel>CUST7}" maxLength="12"/>
+							</VBox>
+							<VBox>
+								<!--<Text visible="{= ${createJobModel>BYSSN}=== true ? true : false}" text="{createJobModel>CUST8}"/>-->
+								<!--<Input visible="{= ${createJobModel>BYSSN} === false ? true : false}" value="{createJobModel>CUST8}"/>-->
+								<Input value="{createJobModel>CUST8}" maxLength="25"/>
+							</VBox>
+							<DatePicker displayFormat="dd.MM.yyyy" valueFormat="yyyyMMdd" placeholder="dd.mm.yyyy" value="{createJobModel>NEEDBYDTE}"/>
+							<Button icon="sap-icon://delete" type="Transparent" press="onDeleteSpare" tooltip="Delete" enabled="{JobModel>/editMode}"></Button>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+			<!--<VBox width="100%">-->
+			<!--	<Button text="Add Spares" press="onAddSpare" type="Emphasized" visible="{=${createJobModel>/SHCAP} ==='Y'}"-->
+			<!--		enabled="{=${createJobModel>/SHCAP} ==='Y'}"></Button>-->
+			<!--</VBox>-->
+		</VBox>
+	</ScrollContainer>
+</core:FragmentDefinition>

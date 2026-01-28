@@ -1,0 +1,54 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:filterbar="sap.ui.comp.filterbar">
+	<Dialog title="{viewModel>/appoiSearch}" xmlns:l="sap.ui.layout" contentWidth="70%" icon="sap-icon://search"
+		beforeOpen="HotoAppointmentItems">
+		<content>
+			<VBox class="sapUiTinyMargin">
+				<Table class=" sapUiTinyMarginTop CERTable tableHFont" width="100%"
+					items="{path:'JobModel>/MaterialNos',sorter:{ path: 'MATNR',descending:false }}" growing="true" selectionChange="OnMatSelection"
+					growingScrollToLoad="true" growingThreshold="{viewModel>/tableThreshold}" mode="SingleSelectMaster">
+					<headerToolbar>
+						<OverflowToolbar>
+							<content>
+								<ToolbarSpacer/>
+								<SearchField id="sfMaterialSearch" width="20rem" search="onMatFilter">
+									<SuggestionItem text="{oSpareModel>MAKTX}" description="{oSpareModel>MATNR}" key="{oSpareModel>MAKTX}"/>
+								</SearchField>
+							</content>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column width="10rem" hAlign="Left" class="textColor">
+							<Label text="Material" wrapping="true" design="Bold"/>
+						</Column>
+						<Column hAlign="Left" width="auto" class="textColor">
+							<Label text="Description" wrapping="true" design="Bold"/>
+						</Column>
+						<Column hAlign="Left" width="auto" class="textColor">
+							<Label text="Batch Number" wrapping="true" design="Bold"/>
+						</Column>
+						<Column hAlign="Left" width="auto" class="textColor">
+							<Label text="Serial Number" wrapping="true" design="Bold"/>
+						</Column>
+						<Column hAlign="Left" width="auto" class="textColor">
+							<Label text="SAL System" wrapping="true" design="Bold"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem>
+							<cells>
+								<Text text="{JobModel>MATNR}"/>
+								<Text text="{JobModel>MAKTX}"/>
+								<Text text="{JobModel>CHARG}"/>
+								<Text text="{JobModel>SERNR}"/>
+								<Text text="{JobModel>SAL_SYSTEM}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</content>
+		<buttons>
+			<Button text="Cancel" press="onClose"></Button>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

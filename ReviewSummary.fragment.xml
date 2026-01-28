@@ -1,0 +1,83 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:filterbar="sap.ui.comp.filterbar"
+	xmlns:f="sap.f">
+	<f:DynamicPage showFooter="true">
+		<f:content>
+			<VBox>
+				<!--<VBox backgroundDesign="Solid"></VBox>-->
+				<!--<VBox class="sapUiLargeMargin">-->
+				<!--<HBox  backgroundDesign="Solid" height="20rem">-->
+				<VBox class="sapuiLargeMargin" backgroundDesign="Solid">
+					<HBox class="sapUiLargeMarginBegin" height="auto">
+						<!--<HBox width="25rem">-->
+						<!--	<Image src="css/img/Spare.JPG" height="187px"></Image>-->
+						<!--</HBox>-->
+						<VBox >
+							<OverflowToolbar width="100%">
+								<Label text="{createJobModel>/QMTXT}" design="Bold"/>
+								<ToolbarSpacer/>
+							</OverflowToolbar>
+							<HBox>
+								<VBox >
+									<HBox class="sapUiMediumMarginTop">
+										<Label design="Bold" text="NSN No." width="9rem"></Label>
+										<Text text="{createJobModel>/MATNR}"></Text>
+									</HBox>
+									<HBox class=" sapUiTinyMarginTop">
+										<Label design="Bold" text="Batch No." width="9rem"></Label>
+										<Text text="{createJobModel>/CHARG_TO}"></Text>
+									</HBox>
+									<HBox class="sapUiTinyMarginTop">
+										<Label design="Bold" text="Unit Price" width="9rem"></Label>
+										<Text text="{createJobModel>/STPRS} {createJobModel>/PEINH}"></Text>
+									</HBox>
+									<HBox class="sapUiTinyMarginTop">
+										<Label design="Bold" text="Date of Purchase" width="9rem"></Label>
+										<Text text="Logic Required"></Text>
+									</HBox>
+									<HBox class="sapUiTinyMarginTop">
+										<Label design="Bold" text="Effect" width="9rem"></Label>
+										<Text text="{createJobModel>/AUSWK}"></Text>
+									</HBox>
+								</VBox>
+								<VBox class="sapUiLargeMarginBegin">
+									<!--<HBox class="sapUiMediumMarginTop">-->
+									<!--	<Label design="Bold" text="Job No." width="9rem"></Label>-->
+									<!--	<Text text="{createJobModel>/JOBID}"></Text>-->
+									<!--</HBox>-->
+									<HBox class=" sapUiMediumMarginTop">
+										<Label design="Bold" text="Job Due Date" width="9rem"></Label>
+										<Text text="{createJobModel>/LTRMN}"></Text>
+									</HBox>
+									<HBox class=" sapUiTinyMarginTop">
+										<Label design="Bold" text="Spare Type" width="9rem"></Label>
+										<Text text="{createJobModel>/SPARE_TYPE}"></Text>
+									</HBox>
+									<!--<HBox class=" sapUiTinyMarginTop">-->
+									<!--	<Label design="Bold" text="" width="9rem"></Label>-->
+									<!--	<Text text=""></Text>-->
+									<!--</HBox>-->
+									<HBox class="sapUiTinyMarginTop">
+										<Label design="Bold" text="Collected On" width="9rem"></Label>
+										<!--<Text text="09/09/09,09:00"></Text>-->
+										<Text text="Logic Required"/>
+									</HBox>
+									<HBox class="sapUiTinyMarginTop">
+										<Label design="Bold" text="Received By" width="9rem"></Label>
+										<Text text="Anthony Yeo"></Text>
+									</HBox>
+									<HBox class="sapUiTinyMarginTop">
+										<Label design="Bold" text="Circumstance" width="9rem"></Label>
+										<Text text="{createJobModel>/CIRCUM}"></Text>
+									</HBox>
+								</VBox>
+							</HBox>
+						</VBox>
+					</HBox>
+				</VBox>
+				<!--</HBox>-->
+				<!--</VBox>-->
+				<!--<Button text="Add Root Cause"/>-->
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</core:FragmentDefinition>

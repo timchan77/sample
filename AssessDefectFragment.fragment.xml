@@ -1,0 +1,330 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:f="sap.f" xmlns:layout="sap.ui.layout">
+	<ScrollContainer height="670px" width="100%" vertical="true" focusable="true">
+		<VBox backgroundDesign="Solid" class="sapUiTinyMargin">
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="sapUiMediumMarginTop">
+						<Label text="Job Details" class=" sapUiMediumMarginBegin sapCustomTextFontSizeNormalOne" wrapping="true" design="Bold"/>
+						<layoutData>
+							<layout:GridData span="XL1 L1 M3 S12"/>
+						</layoutData>
+					</VBox>
+					<VBox class="" width="100%">
+						<!--class="vboxCSSGrid"-->
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Job Request Type" design="Bold" required="false"/>
+									<Input value="{path:'createJobModel>/QMART', formatter:'.formatter.reqType'}" editable="false"/>
+									<layoutData>
+										<layout:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox visible="{= ${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}">
+									<FlexBox>
+										<Label text="Priority" design="Bold" required="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}"/>
+										<core:Icon src="sap-icon://hint" class="showInfoIcon" press="onPriorityInfo"/>
+									</FlexBox>
+									<SegmentedButton id="ipPriority" selectedKey="{createJobModel>/PRIOK}" enabled="{JobModel>/editMode}" selectionChange="onSelectPriok">
+										<items>
+											<SegmentedButtonItem width="43%" key="1" text="Impact REDCON"/>
+											<SegmentedButtonItem width="43%" key="2" text="Impact Sailing"/>
+											<SegmentedButtonItem width="43%" key="3" text="Routine" enabled="{= ${createJobModel>/AUSWK}==='4' ? false : true}"/>
+										</items>
+									</SegmentedButton>
+									<layoutData>
+										<layout:GridData span="XL6 L6 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox visible="{AuthModel>/Approval/ZNE_SSEC_PERSON}">
+									<Label visible="{= ${createJobModel>/REQTYPE} === 'ZP'}" text="Schedule Number" design="Bold" required="false"/>
+									<ComboBox visible="{= ${createJobModel>/REQTYPE} === 'ZP'}" id="ipSchedule" fieldGroupIds="fgCmbBox" selectedKey="{createJobModel>/CUST7}"
+										items="{path:'JobModel>/aScheduleNumber',length:50000}" editable="{JobModel>/editMode}" valueStateText="Please select Schedule Number"
+										valueState="{=$(createJobModel/TPLNR)=== None ? Error : None}" showSecondaryValues="false" selectionChange="onScheduleNumberChange" width="100%"
+										required="false">
+										<core:ListItem key="{JobModel>CUST7}" text="{JobModel>CUST7}"></core:ListItem>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Job Due Date" design="Bold" required="true"/>
+									<DatePicker id="ipJobDueDate" valueFormat="dd.MM.yyyy" displayFormat="dd.MM.yyyy" minDate="{createJobModel>/minDate}"
+										value="{path: 'createJobModel>/LTRMN', formatOptions: {strictParsing: true , UTC: true}}" editable="{JobModel>/editMode}" required="true"
+										fieldGroupIds="fgDate" visible="{JobModel>/WizardStep/step1}"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox visible="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}">
+									<FlexBox>
+										<Label text="Effect" design="Bold" required="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}"/>
+										<core:Icon src="sap-icon://hint" class="showInfoIcon" press="onEffectInfo"/>
+									</FlexBox>
+									<SegmentedButton id="ipEffect" selectedKey="{createJobModel>/AUSWK}" enabled="{JobModel>/editMode}" selectionChange="onSelectEffect">
+										<items>
+											<SegmentedButtonItem key="1" text="Resulting in Loss or Total Loss of Function" width="auto"/>
+											<SegmentedButtonItem key="2" text="Resulting in Degraded Function" width="auto"/>
+											<SegmentedButtonItem key="3" text="No Immediate Effect" width="auto"/>
+											<!--<SegmentedButtonItem key="4" text="Silent Hour" width="auto" enabled="{viewModel>/isSilentHour}" press="onSilentHourClick"/>-->
+										</items>
+									</SegmentedButton>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<!--SILENT HOUR REQUEST-->
+						<!--<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" visible="{= ${createJobModel>/AUSWK}=== '4'}" width="100%">-->
+						<!--	<layout:content>-->
+						<!--		<VBox visible="{= ${createJobModel>/AUSWK}=== '4'}">-->
+						<!--			<Label text="" design="Bold" required="false"/>-->
+						<!--<Label text="{i18n>lbNeedbyDate}" design="Bold" required="true"/>-->
+						<!--<DatePicker width="100%" change="onNeedDateChange" id="dpIndentNeedbyDate" valueFormat="yyyyMMdd" displayFormat="{i18n>dfDate}"-->
+						<!--	placeholder="{i18n>phDate}" value="{path: 'createJobModel>/DATEN'}" fieldGroupIds="fgDate" required="true" editable="false"/>-->
+						<!--			<layoutData>-->
+						<!--				<layout:GridData span="XL4 L4 M6 S12"/>-->
+						<!--			</layoutData>-->
+						<!--		</VBox>-->
+						<!--<VBox visible="{= ${createJobModel>/AUSWK}=== '4'}">-->
+						<!--	<Label text="{i18n>txtBaseDutyOfficer}" required="true" design="Bold"/>-->
+						<!--	<ComboBox visible="{= ${createJobModel>/AUSWK}=== '4'}" width="100%" id="idBaseDuty" showSecondaryValues="true" required="true"-->
+						<!--		fieldGroupIds="fgCmbBox" filterSecondaryValues="true" selectedKey="{createJobModel>/CUST4}" change="onDutyOfficerChange"-->
+						<!--		items="{path:'JobModel>/BaseDutyOfficerSet',sorter: { path: 'HBASE',descending:false }}">-->
+						<!--		<items>-->
+						<!--			<core:ListItem text="{JobModel>NAME_DESC}" textDirection="Inherit" additionalText="{JobModel>HBASE}" key="{JobModel>BDOFF}"></core:ListItem>-->
+						<!--		</items>-->
+						<!--	</ComboBox>-->
+						<!--	<layoutData>-->
+						<!--		<layout:GridData span="XL4 L4 M6 S12"/>-->
+						<!--	</layoutData>-->
+						<!--</VBox>-->
+						<!--	</layout:content>-->
+						<!--</layout:Grid>-->
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+		</VBox>
+		<layout:Grid defaultSpan="XL12 L12 M12 S12" class="bgWhite sapUiTinyMarginBeginEnd sapUiTinyMarginBottom" hSpacing="0">
+			<layout:content>
+				<VBox class="sapUiMediumMarginTop">
+					<Label text="Defect Details" class="sapUiMediumMarginBegin sapCustomTextFontSizeNormalOne" wrapping="true" design="Bold"
+						visible="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}"/>
+					<Label text="Request Details" class="sapUiMediumMarginBegin" wrapping="true" design="Bold"
+						visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+					<layoutData>
+						<layout:GridData span="XL1 L1 M3 S12"/>
+					</layoutData>
+				</VBox>
+				<!--<VBox class="vboxCSSGridAffect" width="100%">-->
+				<VBox class="" width="100%">
+					<!--                                                    CR CHANGES                       -->
+					<!--                                                    CR CHANGES                       -->
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+						<layout:content>
+							<VBox >
+								<Label text="Ship" design="Bold" required="true"/>
+								<ComboBox id="ipScdhip" fieldGroupIds="fgCmbBox" selectedKey="{createJobModel>/SHIP}" items="{path:'JobModel>/Ship',length:50000}"
+									editable="{JobModel>/editMode}" valueStateText="Please select Ship" valueState="{=$(createJobModel/TPLNR)=== None ? Error : None}"
+									showSecondaryValues="false" change="onAffectedShipChange" width="100%" required="true">
+									<core:ListItem key="{JobModel>SHIP}" text="{JobModel>SHIP_DESC}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL3 L3 M3 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox >
+								<Label text="System" design="Bold" required="true"/>
+								<ComboBox id="ipSystehhhmSymptom" fieldGroupIds="fgCmbBox" wrapItemsText="true" selectedKey="{createJobModel>/SYSTEM}"
+									items="{JobModel>/getSystem}" editable="{JobModel>/editMode}" valueStateText="Please select System"
+									valueState="{=$(createJobModel/QMTXT)=== None ? Error : None}" showSecondaryValues="false" width="100%" required="true"
+									change="onSystemChange">
+									<core:ListItem key="{JobModel>SYSTEM}" text="{JobModel>SYSTEM_DESC}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL3 L3 M3 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox class="">
+								<Label text="Subsystem" design="Bold" required="true"/>
+								<ComboBox id="ipSystemSymptom" fieldGroupIds="fgCmbBox" wrapItemsText="true" selectedKey="{createJobModel>/SUBSYSTEM}"
+									items="{JobModel>/getSubSystem}" editable="{JobModel>/editMode}" valueStateText="Please select sub System"
+									valueState="{=$(createJobModel/QMTXT)=== None ? Error : None}" showSecondaryValues="true" width="100%" required="true"
+									change="onSub1SystemChange">
+									<core:ListItem key="{JobModel>SUBSYSTEM}" text="{JobModel>SUBSYSTEM_DESC}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL3 L3 M3 S12"/>
+								</layoutData>
+							</VBox>
+							<!--<VBox class="">-->
+							<!--	<Label text="Function Location" design="Bold" required="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>-->
+							<!--	<Select id="iFunct" fieldGroupIds="fgCmbBox" wrapItemsText="true" selectedKey="{createJobModel>/QMTXT}" items="{JobModel>/MainSymptom}"-->
+							<!--		editable="{JobModel>/editMode}" valueStateText="Please select Symptom" valueState="{=$(createJobModel/QMTXT)=== None ? Error : None}"-->
+							<!--		showSecondaryValues="true" width="100%" required="false">-->
+							<!--		<core:ListItem key="{JobModel>VALUE}" text="{JobModel>VALUE}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>-->
+							<!--	</Select>-->
+							<!--	<layoutData>-->
+							<!--		<layout:GridData span="XL3 L3 M3 S12"/>-->
+							<!--	</layoutData>-->
+							<!--</VBox>-->
+						</layout:content>
+					</layout:Grid>
+					<layoutData>
+						<layout:GridData span="XL10 L10 M9 S12"/>
+					</layoutData>
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+						<layout:content>
+							<VBox >
+								<Label text="{i18n>lbAffSys}" design="Bold" required="true"/>
+								<Input id="ipDefectLocation" fieldGroupIds="fgInput" required="true" value="{JobModel>/afftedSystem}" valueHelpOnly="true"
+									valueHelpRequest="onAffectedSystemValueHelp" showValueHelp="true" change="onAffectedSystemChange" editable="{JobModel>/editMode}"
+									tooltip="Please select affected system" valueState="{=$(createJobModel/TPLNR)=== None ? Error : None}"/>
+								<!--<ComboBox id="ipDefectLocation" fieldGroupIds="fgCmbBox" selectedKey="{createJobModel>/TPLNR}" items="{path:'JobModel>/System',length:50000}"-->
+								<!--	editable="{JobModel>/editMode}" valueStateText="Please select affected system"-->
+								<!--	valueState="{=$(createJobModel/TPLNR)=== None ? Error : None}" showSecondaryValues="true" change="onAffectedSystemChange" width="100%"-->
+								<!--	required="true">-->
+								<!--	<core:ListItem key="{JobModel>TPLNR}" text="{JobModel>PLTXT}" additionalText="{JobModel>TPLNR}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>-->
+								<!--</ComboBox>-->
+								<Link text="Lower Level Affected System" class="LinkUnderline" press="onAffectedSysInfo" visible="{createJobModel>/showLowLvl}"/>
+								<!--<Button text="Lower Level Affected System" type="Emphasized" width="auto" press="onAffectedSysInfo" visible="{createJobModel>/showLowLvl}"></Button>-->
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox visible="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}">
+								<Label text="{i18n>lblQMTXT}" design="Bold" required="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}"/>
+								<ComboBox id="ipMainSymptom" fieldGroupIds="fgCmbBox" wrapItemsText="true" selectedKey="{createJobModel>/QMTXT}"
+									items="{JobModel>/MainSymptom}" editable="{JobModel>/editMode}" valueStateText="Please select Symptom"
+									valueState="{=$(createJobModel/QMTXT)=== None ? Error : None}" showSecondaryValues="true" width="100%"
+									required="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}">
+									<core:ListItem key="{JobModel>VALUE}" text="{JobModel>VALUE}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox class="" visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}">
+								<Label text="Service Request Description" design="Bold" required="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+								<Input id="taJobDesc" fieldGroupIds="fgInput" width="100%" editable="{JobModel>/editMode}" value="{createJobModel>/QMTXT}" maxLength="40"
+									placeholder="e.g. Multi-Meter Calibration" required="{=${createJobModel>/REQTYPE} === 'ADHOC'}"
+									valueStateText="Please enter Service Request Description"/>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" class="jobVBoxAlignTop" vSpacing="1" width="100%"
+						visible="{=${createJobModel>/REQTYPE} === 'CM' || ${createJobModel>/REQTYPE} === 'ZP'}">
+						<layout:content>
+							<VBox >
+								<Label text="Any Other Symptom?" design="Bold" required="false"/>
+								<TextArea id="taOtherSymp" value="{createJobModel>/OTHR_SYMP}" valueStateText="Please enter Other Symptom" showExceededText="true"
+									maxLength="255" width="100%" rows="3" editable="{JobModel>/editMode}" liveChange="onInputValidation13"
+									valueState="{=${createJobModel>/OTHR_SYMP}.length > 255?'Error':'None'}" required="false" fieldGroupIds="fgTxtArea"
+									visible="{JobModel>/WizardStep/step1}" class="textAreaTwoRowSize"
+									placeholder="The generator was unable to start and was observed to have high temperature ( state temperature difference ) The generator has run for 6000 hours. "/>
+								<layoutData>
+									<layout:GridData span="XL8 L8 M8 S8"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layoutData>
+						<layout:GridData span="XL10 L10 M9 S12"/>
+					</layoutData>
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" class="jobVBoxAlignTop" vSpacing="1" width="100%"
+						visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}">
+						<layout:content>
+							<VBox >
+								<Label text="{i18n>lblRemarksAdd}" design="Bold" required="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+								<TextArea id="remarks" value="{createJobModel>/OTHR_SYMP}" valueStateText="Please enter Remarks/Additional Information"
+									showExceededText="true" maxLength="255" width="100%" rows="3" editable="{JobModel>/editMode}" class="textAreaTwoRowSize"
+									liveChange="onInputValidation13" valueState="{=${createJobModel>/OTHR_SYMP}.length > 255?'Error':'None'}"
+									required="{=${createJobModel>/REQTYPE} === 'ADHOC'}" fieldGroupIds="fgTxtArea" visible="{JobModel>/WizardStep/step1}"
+									placeholder="e.g. Multi-Meter was last calibrated on dd.mm.yyyy and expiring on dd.mm.yyyy"/>
+								<layoutData>
+									<layout:GridData span="XL8 L8 M8 S8"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+				</VBox>
+			</layout:content>
+		</layout:Grid>
+		<layout:Grid defaultSpan="XL12 L12 M12 S12" class="bgWhite sapUiTinyMarginBeginEnd sapUiTinyMarginTop " hSpacing="0">
+			<layout:content>
+				<!--<ScrollContainer height="200px" width="30%" vertical="true" focusable="true">-->
+				<VBox class="sapUiMediumMarginTop">
+					<Label text="Attachments" class="sapUiMediumMarginBegin sapCustomTextFontSizeNormalOne" wrapping="true" design="Bold"/>
+					<layoutData>
+						<layout:GridData span="XL2 L2 M2 S12"/>
+					</layoutData>
+				</VBox>
+				<VBox class="">
+					<ScrollContainer height="280px" width="100%" vertical="true" focusable="true">
+						<UploadCollection id="CrtJbUpload" maximumFileSize="1" multiple="false" sameFilenameAllowed="false" instantUpload="false"
+							noDataDescription="Drop Files or use the &quot; Add&quot; button to keep the files for upload" change="onUploadChange"
+							fileDeleted="onFileDelete($event,'indentReqModel')" uploadEnabled="true" typeMissmatch="onTypeMissmatch"
+							fileType="jpg,jpeg,bmp,pdf,doc,xls,xlsx,txt,docx" uploadComplete="onUploadComplete" uploadButtonInvisible="false"
+							beforeUploadStarts="onBeforeUploadStarts" filenameLengthExceed="onMaxLength" maximumFilenameLength="80"></UploadCollection>
+					</ScrollContainer>
+					<layoutData>
+						<layout:GridData span="XL5 L5 M5 S12"/>
+					</layoutData>
+				</VBox>
+				<VBox class="attachmentVBoxStyle sapUiTinyMarginBegin">
+					<ScrollContainer height="300px" width="100%" vertical="true" focusable="true">
+						<Toolbar press="">
+							<content>
+								<Label text="Media Capture" design="Bold"/>
+								<ToolbarSpacer/>
+								<Button id="ipTakePic1" icon="sap-icon://camera" tooltip="Camera" press="onClickCreateCamera"/>
+								<Button id="btAudioRecord" icon="sap-icon://microphone" tooltip="Audio" press="onClickAudio"/>
+								<Button id="btVideoRecord" icon="sap-icon://video" tooltip="video" press="onClickVideo"/>
+							</content>
+						</Toolbar>
+						<!--for displaying image capture-->
+						<!--<List growing="true" id="liImageList" items="{ path: 'indentReqModel>/photos' }" mode="Delete" delete="onImageDelete" showNoData="false">-->
+						<List growing="true" id="liImageList" items="{ path: 'indentReqModel>/photos' }" showNoData="false">
+							<CustomListItem >
+								<HBox>
+									<Image id="imgScreen1" src="{indentReqModel>CONTENT}" densityAware="false" height="80px" press="onPressImage"></Image>
+									<Text class="sapUiMediumMarginBegin sapUiLargeMarginTop" text="{indentReqModel>FILENAME}"></Text>
+									<HBox alignItems="Center" justifyContent="End">
+										<Button icon="sap-icon://sys-cancel" type="Transparent" class="sapUiLargeMarginBegin" press="onImageDelete"/>
+									</HBox>
+								</HBox>
+							</CustomListItem>
+						</List>
+						<!--for displaying Audio recording-->
+						<!--delete="onAudioVideoDelete($event,'/Audio','liAudioList','indentReqModel','/AudioCount')"-->
+						<List growing="true" id="liAudioList" class="audioStyle" mode="None" showNoData="false"/>
+						<!--for displaying video recording-->
+						<!--delete="onAudioVideoDelete($event,'/Video','liVideoList','indentReqModel','/VideoCount')"-->
+						<List growing="true" id="liVideoList" class="videoStyle" mode="None" showNoData="false"/>
+						<!--visible="{= ${indentReqModel>/photoCount}>0 ? false : true}"-->
+						<VBox visible="{= ${indentReqModel>/photoCount}>0 || ${indentReqModel>/VideoCount}>0 || ${indentReqModel>/AudioCount}>0 ? false : true}">
+							<core:Icon class=" sapMUCNoDataPage photoIconstyle" src="sap-icon://attachment-photo"/>
+							<Label text="No media captured" class=" IconTextStyle sapUiTinyMarginTop"/>
+							<Label text="Click the &#34; Camera&#34; icon to start capturing images" class="cameratextstyle sapUiTinyMarginTop"/>
+						</VBox>
+					</ScrollContainer>
+					<layoutData>
+						<layout:GridData span="XL5 L5 M5 S12"/>
+					</layoutData>
+				</VBox>
+			</layout:content>
+		</layout:Grid>
+	</ScrollContainer>
+</core:FragmentDefinition>

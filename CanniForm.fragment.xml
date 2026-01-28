@@ -1,0 +1,434 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:u="sap.ui.unified" xmlns:f="sap.f" xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core">
+	<Dialog title="Cannibalisation Form Detail">
+		<!--<Toolbar class="sapUiTinyMarginBeginEnd">-->
+		<!--	<ToolbarSpacer/>-->
+		<!--	<core:Icon src="sap-icon://decline" press="onCanniCancel"/>-->
+		<!--</Toolbar>-->
+		<VBox backgroundDesign="Solid" class="sapUiTinyMargin">
+			<!--<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">-->
+			<!--	<layout:content>-->
+			<!--		<VBox class="" width="100%">-->
+			<!--			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">-->
+			<!--				<layout:content>-->
+			<!--					<VBox >-->
+			<!--						<Label text="Cannibalisation Request :" class="fontStyleSize" design="Bold"/>-->
+			<!--						<layoutData>-->
+			<!--							<layout:GridData span="XL12 L12 M12 S12"/>-->
+			<!--						</layoutData>-->
+			<!--					</VBox>-->
+			<!--				</layout:content>-->
+			<!--			</layout:Grid>-->
+			<!--			<layoutData>-->
+			<!--				<layout:GridData span="XL10 L10 M9 S12"/>-->
+			<!--			</layoutData>-->
+			<!--		</VBox>-->
+			<!--	</layout:content>-->
+			<!--</layout:Grid>-->
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="5" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Material to be cannibalised : " design="Bold" required="false"/>
+									<Input value="{path:'oSpareModel>/MATNR'}" editable="false" fieldGroupIds="fgInput" required="false"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Selection of Request" design="Bold"/>
+									<Input value="Cannibalisation" editable="false" fieldGroupIds="fgInput" required="false"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Date of Request" design="Bold"/>
+									<DatePicker id="idDateRequest" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" value="{path: 'oSpareModel>/CanniPayload/CDATE'}"
+										required="true" fieldGroupIds="fgDate"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Rank/Name/Appt : " design="Bold" required="false"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/RKNPT'}" editable="true" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Department" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/DEPT'}" editable="true" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Contact No" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/SHPCN'}" valueStateText="Please enter valid contact number" placeholder="Enter Contact No"
+										maxLength="8" minLength="8" editable="true" liveChange="onContactNumLive" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox>
+									<Label text="Donor Platform " design="Bold" required="false"/>
+									<!--<Input value="{path:'oSpareModel>/DPLAD'}" editable="false"/>-->
+									<ComboBox id="idDonorPlatform1" width="100%" items="{oSpareModel>/DonorPlatform}" selectedKey="{oSpareModel>/CanniPayload/DPLAT}"
+										required="true" fieldGroupIds="fgCmbBox" change="onPlatformChange" editable="true">
+										<core:Item key="{oSpareModel>TPLNR}" text="{oSpareModel>PLTXT}"/>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Donor System" design="Bold" required="false"/>
+									<!--<Input value="{path:'oSpareModel>/DSYSD'}" editable="false"/>-->
+									<ComboBox id="idDonorsys1" width="100%" items="{oSpareModel>/DonorSystem}" selectedKey="{oSpareModel>/CanniPayload/DSYST}"
+										change="onDonorSystemChange" editable="true" required="true" fieldGroupIds="fgCmbBox">
+										<core:Item key="{oSpareModel>T_PLNR}" text="{oSpareModel>P_LTXT}"/>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Is Donor under program?" design="Bold"/>
+									<ComboBox id="idDonorProgram" width="100%" selectedKey="{oSpareModel>/CanniPayload/DNDPG}" required="true" fieldGroupIds="fgCmbBox"
+										editable="true">
+										<core:Item key="Y" text="Yes"/>
+										<core:Item key="N" text="No"/>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Recipient platform " design="Bold" required="false"/>
+									<!--value="{path:'oSpareModel>/CanniPayload/RPLAD'}" -->
+									<!--<Input value="{createJobModel>/SHIP}" editable="false" fieldGroupIds="fgInput" required="true"/>-->
+									<ComboBox fieldGroupIds="fgCmbBox" selectedKey="{createJobModel>/SHIP}" items="{path:'JobModel>/Ship',length:50000}" editable="false"
+										valueStateText="Please select Ship" valueState="{=$(createJobModel/TPLNR)=== None ? Error : None}" showSecondaryValues="false"
+										change="onAffectedShipChange" width="100%" required="true">
+										<core:ListItem key="{JobModel>SHIP}" text="{JobModel>SHIP_DESC}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Recipient System" design="Bold"/>
+									<!--value="{path:'oSpareModel>/CanniPayload/RSYSD'}"-->
+									<!--<Input value="{createJobModel>/SYSTEM}" editable="false" fieldGroupIds="fgInput" required="true"/>-->
+									<ComboBox fieldGroupIds="fgCmbBox" wrapItemsText="true" selectedKey="{createJobModel>/SYSTEM}" items="{JobModel>/getSystem}"
+										editable="false" valueStateText="Please select System" valueState="{=$(createJobModel/QMTXT)=== None ? Error : None}"
+										showSecondaryValues="false" width="100%" required="true" change="onSystemChange">
+										<core:ListItem key="{JobModel>SYSTEM}" text="{JobModel>SYSTEM_DESC}" visible="{JobModel>/WizardStep/step1}"></core:ListItem>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="" design="Bold"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Defect Information :" class="fontStyleSize" design="Bold"/>
+									<layoutData>
+										<layout:GridData span="XL12 L12 M12 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="System " design="Bold" required="false"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/CUST7'}" editable="true" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="REDCON Impact" design="Bold"/>
+									<!--selectedIndex="{oSpareModel>/REDIM44}" -->
+									<RadioButtonGroup select="redConImpactRadioButton" selectedIndex="{oSpareModel>/CanniPayload/REDIM}" enabled="true" columns="5">
+										<buttons>
+											<RadioButton text="1"/>
+											<RadioButton text="2"/>
+											<RadioButton text="3"/>
+											<RadioButton text="4"/>
+										</buttons>
+									</RadioButtonGroup>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Brief Defect Description" design="Bold"/>
+									<TextArea id="hhh" value="{oSpareModel>/CanniPayload/DEFDR}" showExceededText="false" liveChange="onTextAreaLive" maxLength="1000"
+										width="100%" rows="3" fieldGroupIds="fgTxtArea" required="true" editable="true" class="textAreaTwoRowSize"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Basic Spare Information :" class="fontStyleSize" design="Bold"/>
+									<layoutData>
+										<layout:GridData span="XL12 L12 M12 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Spare Description" design="Bold" required="false"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/SPDES'}" editable="false" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="MPN" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/MPN'}" editable="false" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Function of Spare" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniPayload/FSPARE'}" editable="true" fieldGroupIds="fgInput" required="true"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Spare Codified?" design="Bold" required="false"/>
+									<!--<Input value="{path:'oSpareModel>/SPCOD'}" editable="true" fieldGroupIds="fgInput" required="false"/>-->
+									<ComboBox id="idSpareCodified" width="100%" selectedKey="{oSpareModel>/CanniPayload/SPCOD}" editable="true" required="true"
+										fieldGroupIds="fgCmbBox">
+										<core:Item key="Y" text="Yes"/>
+										<core:Item key="N" text="No"/>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL2 L2 M2 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Total RSN Stock" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniRsnCount/RSN'}" editable="false" fieldGroupIds="fgInput" required="true"/>
+									<!--"{path:'oSpareModel>/CanniPayload/RSN'}"-->
+									<layoutData>
+										<layout:GridData span="XL2 L2 M2 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="No. of Serviceable Spare" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniRsnCount/SSPARE'}" editable="false" type="Number" fieldGroupIds="fgInput" required="true"/>
+									<!--"{path:'oSpareModel>/CanniPayload/SSPARE'}"-->
+									<layoutData>
+										<layout:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="No. of Spare on repair" design="Bold"/>
+									<Input value="{path:'oSpareModel>/CanniRsnCount/RSPARE'}" editable="false" type="Number" fieldGroupIds="fgInput" required="true"/>
+									<!--"{path:'oSpareModel>/CanniPayload/RSPARE'}" -->
+									<layoutData>
+										<layout:GridData span="XL2 L2 M2 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Estimated Delivery date" design="Bold"/>
+									<!--<Text-->
+									<!--	text="{ path: 'oSpareModel>/DLDATE' , type:'sap.ui.model.type.Date',formatOptions: { pattern: 'dd.MM.yyyy',source:{ pattern:'yyyyMMdd' } } }"/>-->
+									<DatePicker id="idEstDate" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" value="{path: 'oSpareModel>/CanniPayload/DLDATE'}"
+										editable="true" required="true" fieldGroupIds="fgDate"/>
+									<layoutData>
+										<layout:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Work Center Recovery Plan :" class="fontStyleSize" design="Bold"/>
+									<layoutData>
+										<layout:GridData span="XL12 L12 M12 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0">
+				<layout:content>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox >
+									<Label text="Impact on maintenance / Ops Schedule" design="Bold" required="false"/>
+									<!--<Input value="{path:'oSpareModel>/IMPCT'}" editable="true" fieldGroupIds="fgInput" required="false"/>-->
+									<ComboBox id="idDonorImpactProgram" width="100%" selectedKey="{oSpareModel>/CanniPayload/IMPCT}" editable="true" required="true"
+										fieldGroupIds="fgCmbBox">
+										<core:Item key="Y" text="Yes"/>
+										<core:Item key="N" text="No"/>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Donor's required installation date" design="Bold"/>
+									<!--<Text-->
+									<!--	text="{ path: 'oSpareModel>/INSDAT' , type:'sap.ui.model.type.Date',formatOptions: { pattern: 'dd.MM.yyyy',source:{ pattern:'yyyyMMdd' } } }"/>-->
+									<DatePicker id="idDonorInstDate" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" editable="true"
+										value="{path: 'oSpareModel>/CanniPayload/INSDAT'}" required="true" fieldGroupIds="fgDate"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox >
+									<Label text="Next Spare availability date" design="Bold"/>
+									<!--<Text-->
+									<!--	text="{ path: 'oSpareModel>/SPRDAT' , type:'sap.ui.model.type.Date',formatOptions: { pattern: 'dd.MM.yyyy',source:{ pattern:'yyyyMMdd' } } }"/>-->
+									<DatePicker id="idSpareAvailDate" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" value="{path: 'oSpareModel>/CanniPayload/SPRDAT'}"
+										required="true" fieldGroupIds="fgDate"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M4 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL10 L10 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+		</VBox>
+		<OverflowToolbar>
+			<ToolbarSpacer/>
+			<Button text="Save" type="Emphasized" press="onCanniFormSave"/>
+			<Button text="Cancel" type="Transparent" press="onCanniCancel"/>
+		</OverflowToolbar>
+	</Dialog>
+</core:FragmentDefinition>

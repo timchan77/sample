@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified"
+	xmlns:filterbar="sap.ui.comp.filterbar" xmlns:f="sap.f" xmlns:ct="navy.ssmd.control">
+	<Dialog showHeader="false" contentHeight="auto" contentWidth="40%">
+		<VBox class="outBoxMargin">
+			<VBox class="sapUiMediumMargin">
+				<ct:ScreenCapture height="350" width="400" title="Take Picture" save="onCameraSave"></ct:ScreenCapture>
+				<Button id="idCancelCam" text="Cancel" press="onCancel"/>
+			</VBox>
+		</VBox>
+	</Dialog>
+</core:FragmentDefinition>

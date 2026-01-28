@@ -1,0 +1,51 @@
+<mvc:View controllerName="navy.ssmd.controller.ChooseJob" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:f="sap.f"
+	xmlns:core="sap.ui.core" xmlns:ct="navy.ssmd.control" xmlns:com="sap.suite.ui.commons" xmlns:layout="sap.ui.layout">
+	<Panel backgroundDesign="Solid" class="sapUiSmallMarginBottom">
+		<Toolbar>
+			<Title text="My Actions" design="Bold" titleStyle="H3" class="sapUiTinyMarginBegin"/>
+		</Toolbar>
+		<content>
+			<layout:Grid hSpacing="1" defaultSpan="XL4 L4 M6 S12" vSpacing="1" defaultIndent="XL0 L0 M0 S0">
+				<layout:content>
+					<GenericTile width="100%" frameType="TwoByOne" press="onPressCrtJob2" state="Loaded" class="bgLightGreyDiv">
+						<TileContent>
+							<content>
+								<HBox alignItems="Center" justifyContent="Center">
+									<f:Avatar displaySize="M" backgroundColor="Accent6" src="css/img/icon/CreateJob.jpg" class="CustomIcon1"/>
+									<Label text="Create Job" wrapping="true" class="DbLabel sapUiSmallMarginBegin" design="Bold" textAlign="Center"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</GenericTile>
+					<GenericTile width="100%" frameType="TwoByOne" state="Loaded" class="bgLightGreyDiv">
+						<tileContent>
+							<TileContent>
+								<content>
+									<HBox alignItems="Center" justifyContent="Center">
+										<f:Avatar displaySize="M" backgroundColor="Accent6" src="css/img/icon/PMScheduling.jpg" class="CustomIcon1"/>
+										<!--<Image src="css/img/icon/PMScheduling.jpg" class="CustomIcon1"/>-->
+										<Label text="PM Scheduling" textAlign="Center" wrapping="true" design="Bold" class="DbLabel sapUiSmallMarginBegin"></Label>
+									</HBox>
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+					<GenericTile width="100%" frameType="TwoByOne" state="Loaded" class="bgLightGreyDiv">
+						<tileContent >
+							<TileContent>
+								<content>
+									<HBox alignItems="Center" justifyContent="Center">
+										<!--<Image src="css/img/icon/ELibrary.jpg" class="CustomIcon1"/>-->
+										<f:Avatar displaySize="M" backgroundColor="Accent6" src="css/img/icon/ELibrary.jpg" class="CustomIcon1"/>
+										<Label text="E-Library" wrapping="true" textAlign="Center" design="Bold" class="DbLabel sapUiTinyMarginBegin"></Label>
+									</HBox>
+								</content>
+							</TileContent>
+						</tileContent>
+					</GenericTile>
+					<!--</FlexBox>-->
+				</layout:content>
+			</layout:Grid>
+		</content>
+	</Panel>
+</mvc:View>

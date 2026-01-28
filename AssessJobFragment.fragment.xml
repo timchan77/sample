@@ -1,0 +1,211 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified"
+	xmlns:filterbar="sap.ui.comp.filterbar" xmlns:f="sap.f" xmlns:layout="sap.ui.layout">
+	<ScrollContainer height="700px" width="100%" vertical="true" focusable="true">
+		<layout:Grid defaultSpan="XL12 L12 M12 S12" class="bgWhite sapUiTinyMargin" hSpacing="0">
+			<layout:content>
+				<VBox >
+					<Label text="Material Details" class="ofuLabel sapUiTinyMarginTop sapUiMediumMarginBegin" wrapping="true" design="Bold"/>
+					<layoutData>
+						<layout:GridData span="XL2 L2 M3 S12"/>
+					</layoutData>
+				</VBox>
+				<VBox class="sapUiTinyMarginTop" width="100%">
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%" class="sapUiSmallMarginTop">
+						<layout:content>
+							<VBox >
+								<Label text="Material Number" design="Bold" required="true"/>
+								<ComboBox id="ipMaterialNo" fieldGroupIds="fgCmbBox" width="100%" selectedKey="{createJobModel>/MATNR}" items="{JobModel>/MaterialNos}"
+									editable="{JobModel>/editMode}" selectedItem="{createJobModel>/MATNR}" showSecondaryValues="true" change="onMatnrChange" required="true">
+									<core:ListItem key="{JobModel>MATNR}" text="{JobModel>MAKTX}" additionalText="{JobModel>MATNR}"></core:ListItem>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox >
+								<Label text="Batch Number" design="Bold" required="true"/>
+								<ComboBox id="cbBatchNo" fieldGroupIds="fgCmbBox" width="100%" selectedKey="{createJobModel>/CHARG_TO}" items="{JobModel>/BatchNos}"
+									editable="{JobModel>/editMode}" selectedItem="{createJobModel>/CHARG}" visible="{=${JobModel>/BatchFlag}}">
+									<core:Item key="{JobModel>CHARG}" text="{JobModel>CHARG}"></core:Item>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12" visibleXL="{=${JobModel>/BatchFlag}}" visibleL="{=${JobModel>/BatchFlag}}"/>
+								</layoutData>
+							</VBox>
+							<VBox >
+								<Label text="Serial Number" design="Bold" required="true"/>
+								<ComboBox id="cbSerialNo" fieldGroupIds="fgCmbBox" width="100%" selectedKey="{createJobModel>/SERNR}" items="{JobModel>/BatchNos}"
+									editable="{JobModel>/editMode}" selectedItem="{createJobModel>/CHARG}" required="true" visible="{=${JobModel>/SerialFlag}}">
+									<core:Item key="{JobModel>GERNR}" text="{JobModel>GERNR}"></core:Item>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12" visibleXL="{=${JobModel>/SerialFlag}}" visibleL="{=${JobModel>/SerialFlag}}"/>
+								</layoutData>
+							</VBox>
+							<VBox >
+								<Label text="Unit Price" design="Bold"/>
+								<HBox>
+									<Input id="ipMatPrice" fieldGroupIds="createJob" width="15rem" editable="false"
+										value="{ parts: [ {path:'createJobModel>/STPRS'}, {path:'createJobModel>/STPRS'} ], type:'sap.ui.model.type.Currency', formatOptions:{showMeasure:false}}"/>
+									<Text id="txtCurr" text="SGD" class="sapUiSmallMarginBegin sapUiSmallMarginTop" visible="false"/>
+								</HBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%" class="sapUiTinyMarginTop">
+						<layout:content>
+							<VBox >
+								<Label text="From Location" design="Bold"/>
+								<Text text="{JobModel>/Locations/PRVBETXT}"></Text>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox >
+								<Label text="To Location" design="Bold"/>
+								<Text text="{JobModel>/Locations/STANDTXT}"></Text>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layoutData>
+						<layout:GridData span="XL10 L10 M9 S12"/>
+					</layoutData>
+				</VBox>
+			</layout:content>
+		</layout:Grid>
+		<layout:Grid defaultSpan="XL12 L12 M12 S12" class="bgWhite" hSpacing="0">
+			<layout:content>
+				<VBox >
+					<Label text="Request Details" class="ofuLabel sapUiTinyMarginTop sapUiMediumMarginBegin" wrapping="true" design="Bold"/>
+					<layoutData>
+						<layout:GridData span="XL2 L2 M3 S12"/>
+					</layoutData>
+				</VBox>
+				<VBox class="sapUiTinyMarginTop" width="100%">
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%" class="sapUiSmallMarginTop">
+						<layout:content>
+							<VBox >
+								<Label text="Job Request Type" design="Bold"/>
+								<Input value="{path:'createJobModel>/QMART', formatter:'.formatter.reqType'}" fieldGroupIds="createJob" editable="false"/>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox visible="false">
+								<Label text="Effect" design="Bold" required="true"/>
+								<SegmentedButton width="100%" selectedKey="{createJobModel>/AUSWK}" enabled="{JobModel>/editMode}">
+									<items>
+										<SegmentedButtonItem key="1" text="Resulting in Loss or Total Loss of Function" width="70%" press="onCriticalEffect"/>
+										<SegmentedButtonItem key="2" text="Resulting in Degraded Function" width="55%" press="onMajorEffect"/>
+										<SegmentedButtonItem key="3" text="No Immediate Effect" width="38%" press="onMinorEffect"/>
+									</items>
+								</SegmentedButton>
+								<layoutData>
+									<layout:GridData span="XL5 L5 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%" class="sapUiTinyMarginTop">
+						<layout:content>
+							<VBox >
+								<Label text="Job Due Date" design="Bold" required="true"/>
+								<DatePicker id="ipJobDueDate" minDate="{createJobModel>/minDate}" width="100%" valueFormat="dd.MM.yyyy" displayFormat="dd.MM.yyyy"
+									fieldGroupIds="fgDate" value="{path: 'createJobModel>/LTRMN', formatOptions: {strictParsing: true , UTC: true}}"
+									editable="{JobModel>/editMode}" required="true"/>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox visible="false">
+								<Label text="Priority" design="Bold" required="true"/>
+								<SegmentedButton width="100%" selectedKey="{createJobModel>/availabilityType}" enabled="{JobModel>/editMode}">
+									<items>
+										<SegmentedButtonItem key="1" text="Impact REDCON" press="onImmediatePrio"/>
+										<SegmentedButtonItem key="2" text="Impact Sailing" press="onSailingPrio"/>
+										<SegmentedButtonItem key="3" text="Routine" press="onRoutinePrio"/>
+									</items>
+								</SegmentedButton>
+								<layoutData>
+									<layout:GridData span="XL5 L5 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layoutData>
+						<layout:GridData span="XL10 L10 M9 S12"/>
+					</layoutData>
+				</VBox>
+			</layout:content>
+		</layout:Grid>
+		<layout:Grid defaultSpan="XL12 L12 M12 S12" class="bgWhite sapUiTinyMargin sapUiTinyMarginTop" hSpacing="0">
+			<layout:content>
+				<VBox >
+					<Label text="Job Details" class="ofuLabel sapUiTinyMarginTop sapUiMediumMarginBegin" wrapping="true" design="Bold"/>
+					<layoutData>
+						<layout:GridData span="XL2 L2 M3 S12"/>
+					</layoutData>
+				</VBox>
+				<VBox class="" width="100%">
+					<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="2" vSpacing="1" width="100%" class="sapUiSmallMarginTop">
+						<layout:content>
+							<VBox >
+								<Label text="Job Description" design="Bold" required="true"/>
+								<Input id="ipJobDesc" fieldGroupIds="fgInput" width="100%" editable="{JobModel>/editMode}" required="true" value="{createJobModel>/QMTXT}"
+									maxLength="40" placeholder="e.g. RPR: PSU SerNo. 123 BOA: LCD Display SerNo. 123"/>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+							<VBox visible='false'>
+								<Label text="Need Acceptance from Workshop" design="Bold" required="true"/>
+								<SegmentedButton selectedKey="{createJobModel>/ASTAT}" enabled="{JobModel>/editMode}">
+									<items>
+										<SegmentedButtonItem key="1" text="Yes" press="onAcceptFlagYes"/>
+										<SegmentedButtonItem key="2" text="No" press="onAcceptFlagNo"/>
+									</items>
+								</SegmentedButton>
+								<layoutData>
+									<layout:GridData span="XL5 L5 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+						<layout:content>
+							<VBox >
+								<Label text="Planner Group" design="Bold" required="true"/>
+								<ComboBox id="ipPlanGrp" selectedKey="{createJobModel>/INGRP}" fieldGroupIds="fgCmbBox" items="{JobModel>/PlannerGrp}" width="100%"
+									editable="{JobModel>/editMode}" required="true">
+									<core:Item key="{JobModel>INGRP}" text="{JobModel>INNAM}"></core:Item>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+						<layout:content>
+							<VBox >
+								<Label text="Cost Center" design="Bold" required="true"/>
+								<ComboBox id="ipCostCent" selectedKey="{createJobModel>/KOSTL}" fieldGroupIds="fgCmbBox" items="{CostCenter>/CostCenterData}" width="100%"
+									editable="{JobModel>/editMode}" required="true">
+									<core:Item key="{CostCenter>KOSTL}" text="{CostCenter>KTEXT}"></core:Item>
+								</ComboBox>
+								<layoutData>
+									<layout:GridData span="XL4 L4 M6 S12"/>
+								</layoutData>
+							</VBox>
+						</layout:content>
+					</layout:Grid>
+					<layoutData>
+						<layout:GridData span="XL10 L10 M9 S12"/>
+					</layoutData>
+				</VBox>
+			</layout:content>
+		</layout:Grid>
+	</ScrollContainer>
+</core:FragmentDefinition>

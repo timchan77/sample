@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.f">
+	<IconTabBar headerMode="Inline" expandable="false" id="itLandingTabs" select="onOutstandingTabSelect" expanded="true"
+		class="blueTabContent1 landingDark">
+		<items>
+			<IconTabFilter text="{i18n>txtMyAction}">
+				<core:Fragment fragmentName="navy.ssmd.view.Dashboard.MyActionsTile" type="XML"/>
+			</IconTabFilter>
+			<IconTabFilter text="{i18n>txtMyReport}">
+				<core:Fragment fragmentName="navy.ssmd.view.Dashboard.MyReportsTile" type="XML"/>
+			</IconTabFilter>
+			<IconTabFilter text="{i18n>txtMyForms}" visible="{= ${ReportsAuth>/isWorkShopUser}=== true ? false:true}">
+				<core:Fragment fragmentName="navy.ssmd.view.Dashboard.MyFormsTile" type="XML"/>
+			</IconTabFilter>
+		</items>
+	</IconTabBar>
+</core:FragmentDefinition>

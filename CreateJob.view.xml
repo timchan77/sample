@@ -1,0 +1,73 @@
+<mvc:View controllerName="navy.ssmd.controller.CreateJob" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:ct="navy.ssmd.control" xmlns:com="sap.suite.ui.commons">
+	<Page id="creatJB" showNavButton="false" title="Create Job" showHeader="true" enableScrolling="false">
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Title text="{path:'createJobModel>/QMART', formatter:'.formatter.reqType'}" class="TitleStyleDashboard"/>
+				</contentLeft>
+				<contentMiddle>
+					<Title text="Create Job" class="TitleStyleDashboard"/>
+				</contentMiddle>
+				<contentRight>
+					<Button icon="sap-icon://edit" type="Transparent" tooltip="Switch to Edit/Display Mode" press="onEdit"
+						visible="{path : 'JobModel>/JobId', formatter : '.formatter.jodIdExist'}" class="iconColorWhite sapUiMediumMarginBegin"></Button>
+				</contentRight>
+			</Bar>
+		</customHeader>
+		<ToolBar class="wizadToolbarColor">
+			<VBox >
+				<items>
+					<VBox class="sapUiMediumMargin">
+						<com:MicroProcessFlow class="processFlow" id="mpProcess" content="{JobModel>/process}">
+							<com:content>
+								<com:MicroProcessFlowItem class="sapUiMediumMarginBegin">
+									<com:customControl>
+										<ct:Process number="{JobModel>key}" text="{JobModel>title}" active="{JobModel>active}" completed="{JobModel>completed}"/>
+									</com:customControl>
+								</com:MicroProcessFlowItem>
+							</com:content>
+						</com:MicroProcessFlow>
+					</VBox>
+					<!--<core:Fragment fragmentName="navy.ssmd.view.CreateJobDir.ProcessFlowFragment" type="XML"/>-->
+				</items>
+			</VBox>
+		</ToolBar>
+		<content>
+			<!--<ScrollContainer height="100%" width="100%" vertical="true" focusable="true">-->
+			<VBox>
+				<VBox visible="{JobModel>/WizardStep/step1}">
+					<core:Fragment fragmentName="navy.ssmd.view.CreateJobDir.AssessDefectFragment" type="XML"/>
+				</VBox>
+				<VBox visible="{JobModel>/WizardStep/step2}">
+					<core:Fragment fragmentName="navy.ssmd.view.CreateJobDir.AssignJobFragment" type="XML"/>
+				</VBox>
+				<VBox visible="{JobModel>/WizardStep/step3}">
+					<core:Fragment fragmentName="navy.ssmd.view.CreateJobDir.IndentSparesFragment" type="XML"/>
+				</VBox>
+				<VBox visible="{JobModel>/WizardStep/step4}">
+					<core:Fragment fragmentName="navy.ssmd.fragments.CreateJob.ReviewSummaryMsg" type="XML"/>
+					<core:Fragment fragmentName="navy.ssmd.view.CreateJobDir.ReviewSummaryFragment" type="XML"/>
+				</VBox>
+			</VBox>
+			<!--</ScrollContainer>-->
+		</content>
+		<footer>
+			<OverflowToolbar>
+				<HBox visible="{JobModel>/showFooterItems}">
+					<Label required="{= ${createJobModel>/QMART} === 'ZP' ? false : true}" text="Recipient Name:"
+						class="sapUiSmallMarginTop sapUiTinyMargin sapUiSmallMarginBegin"/>
+					<Input id="idContactName" value="{JobModel>/COLLCONT}" fieldGroupIds="fgInput1" enabled="{JobModel>/WizardStep/step3}" required="false"
+						valueLiveUpdate="true" liveChange="onContactNameLive"/>
+					<Label required="{= ${createJobModel>/QMART} === 'ZP' ? false : true}"  text="Recipient Contact:" class="sapUiSmallMarginTop sapUiTinyMargin"/>
+					<Input id="idContactNo" fieldGroupIds="fgInput1" required="false" valueLiveUpdate="true" value="{JobModel>/COLLNUM}"
+						placeholder="Enter Contact No" maxLength="8" minLength="8" enabled="{JobModel>/WizardStep/step3}" liveChange="onContactNumLive"/>
+				</HBox>
+				<ToolbarSpacer/>
+				<Button text="{i18n>txtBack}" type="Ghost" id="btnBack" width="12rem" press="onStepBackPress"></Button>
+				<Button text="{JobModel>/ProceedBtn}" enabled="{createJobModel>/enabledSubmit}" id="btnProceed" width="12rem" type="Emphasized"
+					press="onStepPress"></Button>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>

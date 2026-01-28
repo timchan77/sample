@@ -1,0 +1,304 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:tnt="sap.tnt">
+	<ScrollContainer height="670px" width="100%" vertical="true" focusable="true">
+		<VBox backgroundDesign="Solid" class="sapUiMediumMarginBeginEnd sapUiSmallMarginTopBottom">
+			<HBox wrap="Wrap" class="sapUiSmallMarginTopBottom">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Title level="H3" titleStyle="H3" text="Assess Defect" design="Bold" visible="{=${createJobModel>/REQTYPE} === 'CM'}"/>
+					<Title level="H3" titleStyle="H3" text="Service Request" design="Bold" visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap" visible="{=${createJobModel>/REQTYPE} === 'CM'}">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="{i18n>lblPriority}" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text text="{path:'createJobModel>/PRIOK', formatter:'.formatter.priority'}"/>
+				</VBox>
+				<VBox width="20%">
+					<Label text="Effect" design="Bold"/>
+				</VBox>
+				<VBox width="15%">
+					<Text text="{path:'createJobModel>/AUSWK', formatter:'.formatter.effect'}"/>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="{i18n>lbAffSys}" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text text="{createJobModel>/DefLocTxt}" width="100%"/>
+				</VBox>
+				<VBox class="ofuLabel" width="20%">
+					<Label text="{i18n>lblQMTXT}" design="Bold" visible="{=${createJobModel>/REQTYPE} === 'CM'}"/>
+					<Label text="{i18n>lblRemarks}" design="Bold" visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+				</VBox>
+				<VBox width="15%">
+					<Text visible="{=${createJobModel>/OTHR_SYMP/length} &lt;=40 ? true:false}" text="{createJobModel>/SYMP}"/>
+					<HBox>
+						<text text="{= ${createJobModel>/SYMP}.substr(0,20) }" design="Bold" wrapping="true"
+							visible="{=${createJobModel>/OTHR_SYMP/length} &lt;=40 ? false:true}"/>
+						<ObjectAttribute title="" text=" ......." class="seeFullTextColor" active="true" press="onSeeFullText"
+							visible="{=${createJobModel>/OTHR_SYMP/length} &lt;=40 ? false:true}"/>
+					</HBox>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="Job Due Date" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text text="{createJobModel>/LTRMN}"/>
+				</VBox>
+				<VBox width="20%">
+					<Label text="Service Request Description" design="Bold" visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+				</VBox>
+				<VBox width="15%">
+					<Text text="{createJobModel>/QMTXT}" visible="{=${createJobModel>/REQTYPE} === 'ADHOC'}"/>
+				</VBox>
+			</HBox>
+			<!--FOR SILENT HOUR-->
+			<!--<HBox wrap="Wrap" visible="{= ${createJobModel>/AUSWK}=== '4'}">-->
+			<!--<VBox class="sapUiLargeMarginBegin" width="17%">-->
+			<!--	<Label text="{i18n>lbNeedbyDate}" design="Bold"/>-->
+			<!--</VBox>-->
+			<!--<VBox width="30%">-->
+			<!--	<Text text="{createJobModel>/DATEN}"/>-->
+			<!--</VBox>-->
+			<!--	<VBox width="20%" class="sapUiLargeMarginBegin">-->
+			<!--		<Label text="{i18n>txtBaseDutyOfficer}" design="Bold"/>-->
+			<!--	</VBox>-->
+			<!--	<VBox width="15%">-->
+			<!--		<Text text="{createJobModel>/DutyOfficerText}"/>-->
+			<!--	</VBox>-->
+			<!--</HBox>-->
+		</VBox>
+		<VBox backgroundDesign="Solid" class="sapUiMediumMarginBeginEnd sapUiSmallMarginTopBottom" visible="{=${JobModel>/shipCapable}===true}">
+			<HBox wrap="Wrap" class="sapUiSmallMarginTopBottom">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Title level="H3" titleStyle="H3" text="Request for Workshop" design="Bold"/>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="Workshop" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text text="{createJobModel>/WrkShpTxt}"/>
+				</VBox>
+				<VBox width="20%">
+					<Label text="Ship Availability" design="Bold"/>
+				</VBox>
+				<VBox width="15%">
+					<Text text="{createJobModel>/SAVDATE}"/>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="Ship Person In-Charge" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text text="{createJobModel>/SHPER}"/>
+				</VBox>
+				<VBox width="20%">
+					<Label text="Ship Person In-Charge Contact No" design="Bold"/>
+				</VBox>
+				<VBox width="15%">
+					<Text text="{createJobModel>/SHPCN}"/>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap" visible="{=${createJobModel>/REQTYPE} === 'CM'}">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="{i18n>lblDefFou}" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text visible="{=${createJobModel>/DEFECT_FOUND/length} &lt;=40 ? true:false}" text="{createJobModel>/DEFECT_FOUND}"/>
+					<HBox>
+						<text text="{= ${createJobModel>/DEFECT_FOUND}.substr(0,20) }" design="Bold" wrapping="true"
+							visible="{=${createJobModel>/DEFECT_FOUND/length} &lt;=40 ? false:true}"/>
+						<ObjectAttribute title="" text=" ......." class="seeFullTextColor" active="true" press="onDefectFound"
+							visible="{=${createJobModel>/DEFECT_FOUND/length} &lt;=40 ? false:true}"/>
+					</HBox>
+				</VBox>
+				<VBox width="20%">
+					<Label text="{i18n>lblDefInst}" design="Bold"/>
+				</VBox>
+				<VBox width="15%">
+					<Text visible="{=${createJobModel>/DEFECT_WHEN/length} &lt;=40 ? true:false}" text="{createJobModel>/DEFECT_WHEN}"/>
+					<HBox>
+						<text text="{= ${createJobModel>/DEFECT_WHEN}.substr(0,20) }" design="Bold" wrapping="true"
+							visible="{=${createJobModel>/DEFECT_WHEN/length} &lt;=40 ? false:true}"/>
+						<ObjectAttribute title="" text=" ......." class="seeFullTextColor" active="true" press="onDefectInstant"
+							visible="{=${createJobModel>/DEFECT_WHEN/length} &lt;=40 ? false:true}"/>
+					</HBox>
+				</VBox>
+			</HBox>
+			<HBox wrap="Wrap" visible="{=${createJobModel>/REQTYPE} === 'CM'}">
+				<VBox class="sapUiLargeMarginBegin" width="17%">
+					<Label text="{i18n>lblDefLoc}" design="Bold"/>
+				</VBox>
+				<VBox width="30%">
+					<Text visible="{=${createJobModel>/DEFECT_LOC/length} &lt;=40 ? true:false}" text="{createJobModel>/DEFECT_LOC}"/>
+					<HBox>
+						<text text="{= ${createJobModel>/DEFECT_LOC}.substr(0,20) }" design="Bold" wrapping="true"
+							visible="{=${createJobModel>/DEFECT_LOC/length} &lt;=40 ? false:true}"/>
+						<ObjectAttribute title="" text=" ......." class="seeFullTextColor" active="true" press="onDefectLocation"
+							visible="{=${createJobModel>/DEFECT_LOC/length} &lt;=40 ? false:true}"/>
+					</HBox>
+				</VBox>
+				<VBox width="20%">
+					<Label text="{i18n>lblActTak}" design="Bold"/>
+				</VBox>
+				<VBox width="15%">
+					<Text visible="{=${createJobModel>/ATMPT_SHIP/length} &lt;=40 ? true:false}" text="{createJobModel>/ATMPT_SHIP}"/>
+					<HBox>
+						<text text="{= ${createJobModel>/ATMPT_SHIP}.substr(0,20) }" design="Bold" wrapping="true"
+							visible="{=${createJobModel>/ATMPT_SHIP/length} &lt;=40 ? false:true}"/>
+						<ObjectAttribute title="" text=" ......." class="seeFullTextColor" active="true" press="onActionTaken"
+							visible="{=${createJobModel>/ATMPT_SHIP/length} &lt;=40 ? false:true}"/>
+					</HBox>
+				</VBox>
+			</HBox>
+		</VBox>
+		<!--This is for Indent Spares-->
+		<VBox class="sapUiMediumMarginBeginEnd" visible="{=${JobModel>/shipCapable}===false}">
+			<ScrollContainer id="reviewsSC" height="375px" width="100%" vertical="true" focusable="true">
+				<Table class="tblHeaderStyle" id="idSpareRTab" sticky="ColumnHeaders,HeaderToolbar" selectionChange="onTaskSelectionChange"
+					items="{ path : 'createJobModel>/Spares'}">
+					<headerToolbar>
+						<OverflowToolbar>
+							<content>
+								<Label text="Spare Details" design="Bold"/>
+							</content>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns >
+						<Column width="15%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true">
+							<Label text="{i18n>colMaterialInfo}" design="Bold" wrapping="true"/>
+						</Column>
+						<Column width="7%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colQty}" design="Bold" wrapping="true"/>
+						</Column>
+						<Column width="5%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colUOM}" design="Bold" wrapping="true"/>
+						</Column>
+						<Column width="10%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<HBox>
+								<Label text="{i18n>colImmCon}" design="Bold" wrapping="true"/>
+								<core:Icon src="sap-icon://hint" class="iconColor" press="onImmConsumInfoPreseed"/>
+							</HBox>
+						</Column>
+						<Column width="15%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colMaterialGrp}" design="Bold" wrapping="true"/>
+						</Column>
+						<Column width="7%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colItemType}" design="Bold" wrapping="true"/>
+						</Column>
+						<Column width="7%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<HBox>
+								<Label text="{i18n>colSPCC}" design="Bold" wrapping="true" class="sapUiTinyMarginTop sapUiTinyMargin"/>
+								<core:Icon src="sap-icon://hint" class="iconColor" press="onSpccInfoPreseed"/>
+							</HBox>
+						</Column>
+						<Column width="11%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colMPN}" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>
+						</Column>
+						<Column width="8%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colStock}" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>
+						</Column>
+						<!--<Column width="10%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left"-->
+						<!--visible="{=${createJobModel>/REQTYPE} === 'ADHOC' ? false : true}">-->
+						<!--	<Label text="Unit Officer" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>-->
+						<!--</Column>-->
+						<Column width="10%" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" class="TableColTextStyle"
+							visible="{=${createJobModel>/REQTYPE} === 'ADHOC' ? false : true}">
+							<Label text="Silent Hour" design="Bold" wrapping="true"/>
+						</Column>
+						<Column width="10%" class="TableColTextStyle" minScreenWidth="Tablet" demandPopin="true" hAlign="Left">
+							<Label text="{i18n>colRecoSpares}" design="Bold" wrapping="true" class="sapUiTinyMarginTop"/>
+						</Column>
+					</columns>
+					<items >
+						<ColumnListItem unread="true">
+							<cells >
+								<VBox>
+									<ObjectAttribute title="" text="{createJobModel>MATNR}" class="textBorder" active="true" press="onMaterialNSNPress"/>
+									<ObjectAttribute title="" text="{createJobModel>MAKTX}" active="false"/>
+									<ObjectAttribute visible="{= ${createJobModel>STCTY} === 'SL' ? true :false}" title="BN"
+										text="{path:'createJobModel>CHARG', formatter:'.formatter.nullCheckDash'}" active="false"/>
+									<ObjectAttribute visible="{= ${createJobModel>STCTY} === 'SL' ? true :false}" title="SN"
+										text="{path:'createJobModel>SERNR', formatter:'.formatter.nullCheckDash'}" active="false"/>
+								</VBox>
+								<Text text="{createJobModel>BDMNG}"/>
+								<Text text="{createJobModel>MEINS}"/>
+								<Text text="No"/>
+								<ObjectIdentifier text="{createJobModel>MATKL}" title="{createJobModel>WGBEZ}"></ObjectIdentifier>
+								<Text text="{createJobModel>ZZACCOUNTABILITY}"/>
+								<Text text="{createJobModel>ADSPC_SPC}"/>
+								<Text text="{createJobModel>MFRPN}"/>
+								<Text text="{createJobModel>StkAvl}"/>
+								<!--<Text text="{createJobModel>HTPER}"/>-->
+								<Checkbox selected="{= ${createJobModel>PRCAT} === '5' ? true : false}" enabled="false"/>
+								<!--<CheckBox selected="{= ${createJobModel>LABST} === 0 ? false:true }" editable="false"/>-->
+								<CheckBox id="id2" selected="{= ${createJobModel>NRECC} === 'X' ? true:false }"
+									valueState="{= ${createJobModel>NRECC} === 'X' ? Success:None }" editable="false"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</ScrollContainer>
+		</VBox>
+		<!--<VBox class="sapUiMediumMarginBeginEnd">-->
+		<Label text=" " design="Bold"/>
+		<layout:Grid defaultSpan="XL12 L12 M12 S12" class="bgWhite sapUiMediumMarginBeginEnd sapUiTinyMarginBottom" hSpacing="0">
+			<layout:content>
+				<VBox>
+					<ScrollContainer height="500px" width="100%" vertical="true" focusable="true">
+						<UploadCollection id="UpCollRew" maximumFileSize="1" multiple="false" sameFilenameAllowed="true" instantUpload="false" noDataDescription=" "
+							fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" fileType="jpg,jpeg,bmp,pdf,doc,xls,xlsx,txt,docx"
+							uploadComplete="onUploadComplete" uploadButtonInvisible="true" beforeUploadStarts="onBeforeUploadStarts"
+							items="{ path: 'Attachment>/Files'}" filenameLengthExceed="onMaxLength" maximumFilenameLength="80">
+							<items>
+								<UploadCollectionItem documentId="{Attachment>OBJID}" fileName="{Attachment>FILENAME}" url="{Attachment>CONTENT}" visibleDelete="false"
+									press="onUploadedImagePress($event,'Attachment')" enableDelete="false"></UploadCollectionItem>
+							</items>
+						</UploadCollection>
+					</ScrollContainer>
+					<layoutData>
+						<layout:GridData span="XL6 L6 M6 S12"/>
+					</layoutData>
+				</VBox>
+				<VBox class="attachmentVBoxStyle sapUiTinyMarginBegin">
+					<ScrollContainer height="300px" width="100%" vertical="true" focusable="true">
+						<Toolbar press="">
+							<content>
+								<Label text="Media Capture" design="Bold"/>
+								<ToolbarSpacer/>
+							</content>
+						</Toolbar>
+						<List growing="true" items="{ path: 'Attachment>/photos' }" showNoData="false">
+							<CustomListItem >
+								<HBox>
+									<Image id="imgScreen2" src="{Attachment>CONTENT}" densityAware="false" press="onPressImage" height="80px"></Image>
+									<Text class="sapUiMediumMarginBegin sapUiLargeMarginTop" text="{Attachment>FILENAME}"></Text>
+								</HBox>
+							</CustomListItem>
+						</List>
+						<!--for displaying Audio recording-->
+						<List growing="true" id="liAudioListReview" showNoData="false"/>
+						<!--for displaying video recording-->
+						<List growing="true" id="liVideoListReview" showNoData="false"/>
+						<VBox visible="{= ${indentReqModel>/photoCount}>0 || ${indentReqModel>/VideoCount}>0 || ${indentReqModel>/AudioCount}>0 ? false : true}">
+							<core:Icon class=" sapMUCNoDataPage photoIconstyle" src="sap-icon://attachment-photo"/>
+							<Label text="No media captured" class=" IconTextStyleCc sapUiTinyMarginTop"/>
+							<Label text="" class="cameratextstyle sapUiTinyMarginTop"/>
+						</VBox>
+					</ScrollContainer>
+					<layoutData>
+						<layout:GridData span="XL6 L6 M6 S12"/>
+					</layoutData>
+				</VBox>
+			</layout:content>
+		</layout:Grid>
+	</ScrollContainer>
+	<!--</VBox>-->
+</core:FragmentDefinition>

@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:f="sap.f" xmlns:layout="sap.ui.layout"
+	xmlns:com="sap.suite.ui.commons" xmlns:ct="navy.ssmd.control">
+	<VBox class="sapUiMediumMargin">
+		<com:MicroProcessFlow class="processFlow" id="mpProcess" content="{JobModel>/process}">
+			<com:content>
+				<com:MicroProcessFlowItem class="sapUiMediumMarginBegin">
+					<com:customControl>
+						<ct:Process number="{JobModel>key}" text="{JobModel>title}" active="{JobModel>active}" completed="{JobModel>completed}"/>
+					</com:customControl>
+				</com:MicroProcessFlowItem>
+			</com:content>
+		</com:MicroProcessFlow>
+	</VBox>
+</core:FragmentDefinition>

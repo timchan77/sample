@@ -1,0 +1,170 @@
+<core:FragmentDefinition xmlns:layout="sap.ui.layout" xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ScrollContainer height="685px" width="100%" vertical="true" focusable="true">
+		<VBox backgroundDesign="Solid" class="sapUiTinyMargin">
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0" vSpacing="0">
+				<layout:content>
+					<VBox class="sapUiTinyMarginTop">
+						<Label text="Job Request Assessment" class=" sapUiMediumMarginBegin sapCustomTextFontSizeNormalOne" wrapping="true" design="Bold"/>
+						<layoutData>
+							<layout:GridData span="XL3 L3 M3 S12"/>
+						</layoutData>
+					</VBox>
+					<VBox class="" width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox>
+									<Label text="Is this job within ship capability?" design="Bold" required="true"/>
+									<SegmentedButton width="100%" selectedKey="{createJobModel>/SHCAP}" enabled="{JobModel>/editMode}">
+										<items>
+											<!--<SegmentedButtonItem key="Y" text="Yes" press="onShipCapYes" enabled="{createJobModel>/SHCAPEDIT}"/>-->
+											<!--<SegmentedButtonItem key="N" text="No" press="onShipCapNo"/>-->
+											<!--SILENT HOUR-->
+											<SegmentedButtonItem key="Y" text="Yes" press="onShipCapYes" enabled="{createJobModel>/SHCAPEDIT}"/>
+											<SegmentedButtonItem key="N" text="No" press="onShipCapNo" enabled="{createJobModel>/WORKPEDIT}"/>
+										</items>
+									</SegmentedButton>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox>
+									<Label text="Workshop" design="Bold" visible="{=${createJobModel>/SHCAP} === 'N'}" required="true"/>
+									<ComboBox id="ipWorkshop" fieldGroupIds="createJob" required="true" selectedKey="{createJobModel>/WORKSHOP}" items="{JobModel>/Workshop}"
+										visible="{=${createJobModel>/SHCAP} === 'N'}" change="onWorkshopChange" showSecondaryValues="true" width="100%">
+										<core:ListItem key="{JobModel>ARBPL}" text="{JobModel>KTEXT}" additionalText="{JobModel>ARBPL}"></core:ListItem>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="Requesting unit In-Charge" design="Bold" required="true" visible="{=${createJobModel>/SHCAP} === 'N'}"/>
+									<Input required="true" valueStateText="Enter Ship Person In-Charge" width="100%" fieldGroupIds="createJob" id="idShipInCharge"
+										placeholder="Enter Ship Person In-Charge" value="{createJobModel>/SHPER}" visible="{=${createJobModel>/SHCAP} === 'N'}"
+										editable="{JobModel>/editMode}" liveChange="onInputValidation13"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="Requesting unit In-Charge Contact No" design="Bold" required="true" visible="{=${createJobModel>/SHCAP} === 'N'}"/>
+									<Input id="idShipInChargeContactNo" required="true" width="100%" fieldGroupIds="createJob" valueState="{/ShipInChargeContactNo}"
+										valueStateText="Please enter valid contact number" placeholder="Enter Contact No" value="{createJobModel>/SHPCN}"
+										visible="{=${createJobModel>/SHCAP} === 'N'}" editable="{JobModel>/editMode}" maxLength="8" minLength="8" liveChange="onContactNumLive"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="Ship Availability" required="true" design="Bold" visible="{=${createJobModel>/SHCAP} === 'N'}"/>
+									<DateRangeSelection id="idShipAvailSDate" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" fieldGroupIds="createJob"
+										value="{path: 'createJobModel>/SAVDATE', formatOptions: {strictParsing: true , UTC: true}}" editable="{JobModel>/editMode}"
+										visible="{=${createJobModel>/SHCAP} === 'N'}" minDate="{createJobModel>/minDate}" maxDate="{createJobModel>/maxDate}" change="onDatechange"
+										valueStateText="Enter Ship Availability"/>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+								<VBox visible="false">
+									<Label text="SSMD Prefix" design="Bold" visible="{=${createJobModel>/SHCAP} === 'N'}"/>
+									<ComboBox id="ipSsmdPrefix" fieldGroupIds="createJob" selectedKey="{createJobModel>/Prefix}" items="{JobModel>/SsmdPrefixList}"
+										valueStateText="Please select prefix" showSecondaryValues="true" width="100%" visible="{=${createJobModel>/SHCAP} === 'N'}"
+										editable="{JobModel>/editMode}">
+										<core:ListItem key="{JobModel>PKEY}" text="{JobModel>PVALUES}"></core:ListItem>
+									</ComboBox>
+									<layoutData>
+										<layout:GridData span="XL4 L4 M6 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL9 L9 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+			<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="0" vSpacing="0"
+				visible="{=${createJobModel>/SHCAP} === 'N' &amp;&amp; ${createJobModel>/REQTYPE} === 'CM'}">
+				<layout:content>
+					<VBox class="jobVBoxAlignTop">
+						<Label text="Initial Defect Assessment" class=" sapUiMediumMarginBegin sapCustomTextFontSizeNormalOne" wrapping="true" design="Bold"/>
+						<layoutData>
+							<layout:GridData span="XL3 L3 M3 S12"/>
+						</layoutData>
+					</VBox>
+					<VBox width="100%">
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="0" width="100%">
+							<layout:content>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="{i18n>lblDefFou}" design="Bold" required="true"/>
+									<TextArea id="ipDefectFound" fieldGroupIds="createJob" value="{createJobModel>/DEFECT_FOUND}"
+										valueStateText="Enter how did the defect occur"
+										placeholder="It was observed during daily check that the temperature was on the high side..." showExceededText="true" maxLength="255"
+										width="100%" rows="3" editable="{JobModel>/editMode}" liveChange="onInputValidation13"
+										class="textAreaTwoRowSize"/>
+									<layoutData>
+										<layout:GridData span="XL8 L8 M8 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="0" width="100%">
+							<layout:content>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="{i18n>lblDefInst}" design="Bold" required="true"/>
+									<TextArea id="ipDefectInstant" fieldGroupIds="createJob" value="{createJobModel>/DEFECT_WHEN}"
+										valueStateText="Enter when did the defect happen" placeholder="9th Aug 2022, when ship is in harbour" showExceededText="true"
+										maxLength="255" width="100%" rows="3" editable="{JobModel>/editMode}" liveChange="onInputValidation13"
+										class="textAreaTwoRowSize"/>
+									<layoutData>
+										<layout:GridData span="XL8 L8 M8 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="0" width="100%">
+							<layout:content>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="{i18n>lblDefLoc}" design="Bold" required="true"/>
+									<TextArea id="ipDefectLoc" fieldGroupIds="createJob" value="{createJobModel>/DEFECT_LOC}" valueStateText="Enter where did the defect occur"
+										placeholder="FWD Auxiliary Room. What is the impact of the defect to the system? " showExceededText="true" maxLength="255" width="100%"
+										rows="3" editable="{JobModel>/editMode}" liveChange="onInputValidation13" class="textAreaTwoRowSize"/>
+									<layoutData>
+										<layout:GridData span="XL8 L8 M8 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layout:Grid defaultSpan="XL12 L12 M12 S12" hSpacing="1" vSpacing="1" width="100%">
+							<layout:content>
+								<VBox class="jobVBoxAlignTop">
+									<Label text="{i18n>lblActTak}" required="true" design="Bold"/>
+									<TextArea id="ipActtak" value="{createJobModel>/ATMPT_SHIP}" showExceededText="true" maxLength="255" width="100%" rows="3"
+										valueStateText="Enter actions taken by ship"
+										placeholder="Is there any temporary fix done? Checked all cooling system, pipe and found that the pump at xxx is defective. There was no temp fix done. To attach MPN/Tech Drawing/Photos in the attachment"
+										editable="{JobModel>/editMode}" liveChange="onInputValidation13" fieldGroupIds="createJob" visible="{JobModel>/WizardStep/step2}"
+										class="textAreaTwoRowSize"/>
+									<layoutData>
+										<layout:GridData span="XL8 L8 M8 S12"/>
+									</layoutData>
+								</VBox>
+							</layout:content>
+						</layout:Grid>
+						<layoutData>
+							<layout:GridData span="XL9 L9 M9 S12"/>
+						</layoutData>
+					</VBox>
+				</layout:content>
+			</layout:Grid>
+		</VBox>
+	</ScrollContainer>
+</core:FragmentDefinition>

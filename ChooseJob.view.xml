@@ -1,0 +1,123 @@
+<mvc:View controllerName="navy.ssmd.controller.ChooseJob" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+	xmlns:core="sap.ui.core" xmlns:ct="navy.ssmd.control" xmlns:com="sap.suite.ui.commons" xmlns:layout="sap.ui.layout" xmlns:f="sap.f">
+	<Page showNavButton="false" showHeader="true" enableScrolling="true">
+		<customHeader>
+			<Bar>
+				<contentMiddle>
+					<Title text="Select Job Type" class="TitleStyleDashboard"/>
+				</contentMiddle>
+			</Bar>
+		</customHeader>
+		<content>
+			<layout:Grid visible="true" hSpacing="2" defaultSpan="XL4 L4 M6 S12" vSpacing="1"
+				class="sapUiLargeMarginTop">
+				<!--Corrective Maintenance Tile-->
+				<GenericTile visible="{AuthModel>/Dashboard/ZNE_JOB_CM}" width="100%" frameType="TwoByOne" class="ChJobTile" press="onPressCrtCMJob">
+					<tileContent >
+						<TileContent >
+							<content>
+								<HBox class="sapUiSmallMargin">
+									<f:Avatar displaySize="M" class="tileAvatar" displayShape="Circle" backgroundColor="Accent6" src="css/img/icon/CMJob.jpg"/>
+									<Label text="{i18n>tiCMJob}" wrapping="true" class="dashTileText123 sapUiSmallMarginBegin" design="Bold"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</tileContent>
+					<layoutData>
+						<layout:GridData span="XL4 L4 M4 S12"/>
+					</layoutData>
+				</GenericTile>
+				<!--Service Request Tile -->
+				<GenericTile visible="true" width="100%" frameType="TwoByOne" class="ChJobTile" press="onPressAdhocJob">
+					<tileContent >
+						<TileContent >
+							<content>
+								<HBox class="sapUiSmallMargin">
+									<f:Avatar displaySize="M" class="tileAvatar" displayShape="Circle" backgroundColor="Accent6" src="css/img/icon/SRJob.jpg"/>
+									<Label text="Service Request" wrapping="true" class="dashTileText sapUiMediumMarginTop sapUiSmallMarginBegin" design="Bold"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</tileContent>
+					<layoutData>
+						<layout:GridData span="XL4 L4 M4 S12"/>
+					</layoutData>
+				</GenericTile>
+				<!--Component Repair Tile-->
+				<GenericTile visible="true" width="100%" frameType="TwoByOne" class="ChJobTile" press="onPressCrtCCMJob">
+					<!-- visible="{AuthModel>/Dashboard/ZNE_JOB_CCM}" -->
+					<tileContent >
+						<TileContent >
+							<content>
+								<HBox class="sapUiSmallMargin">
+									<f:Avatar displaySize="M" class="tileAvatar" displayShape="Circle" backgroundColor="Accent6" src="css/img/icon/CR.jpg"/>
+									<Label text="Component Repair" wrapping="true" class="dashTileText sapUiMediumMarginTop sapUiSmallMarginBegin" design="Bold"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</tileContent>
+					<layoutData>
+						<layout:GridData span="XL4 L4 M4 S12"/>
+					</layoutData>
+				</GenericTile>
+				<!--Cannibalisation (MSP) Tile-->
+				<!--press="onPressCannibalisation"-->
+				<GenericTile width="100%" frameType="TwoByOne" visible="true" class="ChJobTile" press="onPressMSPJob">
+					<tileContent >
+						<TileContent >
+							<content>
+								<HBox class="sapUiSmallMargin">
+									<f:Avatar displaySize="M" class="tileAvatar" displayShape="Circle" backgroundColor="Accent6" src="css/img/icon/SRJob.jpg"/>
+									<Label text="Cannibalisation (MSP)" wrapping="true" class="dashTileText sapUiMediumMarginTop sapUiSmallMarginBegin" design="Bold"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</tileContent>
+					<layoutData>
+						<layout:GridData span="XL4 L4 M4 S12"/>
+					</layoutData>
+				</GenericTile>
+				<!--Preventive Maintenance Tile-->
+				<GenericTile visible="true" width="100%" frameType="TwoByOne" class="ChJobTile" press="onPressSSECJob">
+					<tileContent >
+						<TileContent >
+							<content>
+								<HBox class="sapUiSmallMargin">
+									<f:Avatar displaySize="M" class="tileAvatar" displayShape="Circle" backgroundColor="Accent6" src="css/img/icon/CMJob.jpg"/>
+									<Label text="Preventive Maintenance" wrapping="true" class="dashTileText123 sapUiSmallMarginBegin" design="Bold"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</tileContent>
+					<layoutData>
+						<layout:GridData span="XL4 L4 M4 S12"/>
+					</layoutData>
+				</GenericTile>
+				<!--CM Mass Creation and Closure Tile-->
+				<GenericTile visible="true" width="100%" frameType="TwoByOne" class="ChJobTile"
+					press="onPressSSECJobClosure">
+					<tileContent >
+						<TileContent >
+							<content>
+								<HBox class="sapUiSmallMargin">
+									<f:Avatar displaySize="M" class="tileAvatar" displayShape="Circle" backgroundColor="Accent6" src="css/img/icon/CMJob.jpg"/>
+									<Label text="CM Mass Creation and Closure" wrapping="true" class="dashTileText123 sapUiSmallMarginBegin" design="Bold"></Label>
+								</HBox>
+							</content>
+						</TileContent>
+					</tileContent>
+					<layoutData>
+						<layout:GridData span="XL4 L4 M4 S12"/>
+					</layoutData>
+				</GenericTile>
+			</layout:Grid>
+			<!--//else -->
+		</content>
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<Button text="{i18n>txtBack}" type="Emphasized" id="btnBack" width="12rem" press="onNavBackJob"></Button>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>
